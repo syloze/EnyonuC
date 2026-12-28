@@ -1,729 +1,517 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enyonu Cyrus</title>
-    <meta name="description" content="Computer Science student at Gulu University specializing in networks and web development. Huawei DATACOAM certified and ICT Competition participant.">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" href="./assets/favicon.ico">
-    <link
-  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-  rel="stylesheet"
-  integrity="sha384-ENjdO4Dr2bkBIFxQpeoZRxCENY6jUHVp+3Ck+Jl9/9hk6+AmY1XKX0Xr2v5QvZ3Q"
-  crossorigin="anonymous"
-/>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/animations.css">
-    <style>
-        /* Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f9f9f9;
-        }
-        
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        /* Enhanced Responsive Navigation */
-#navbar {
-    background: #fff;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 1000;
-    padding: 15px 0;
-}
-
-.nav-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-.logo {
-    font-size: 1.8rem;
-    font-weight: bold;
-    color: #2e8b57;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    transition: transform 0.3s ease;
-}
-
-.logo:hover {
-    transform: scale(1.05);
-}
-
-.logo i {
-    margin-right: 10px;
-}
-
-#nav-links {
-    display: flex;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    transition: all 0.3s ease;
-}
-
-#nav-links li {
-    margin-left: 25px;
-    position: relative;
-}
-
-#nav-links li a {
-    color: #2e8b57;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 1.1rem;
-    padding: 8px 2px;
-    transition: all 0.3s ease;
-    position: relative;
-}
-
-/* Hover Underline Effect */
-#nav-links li a::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 3px;
-    background-color: #2e8b57;
-    transition: width 0.3s ease, left 0.3s ease;
-    transform-origin: left center;
-}
-
-#nav-links li a:hover::after {
-    width: 100%;
-    left: 0;
-}
-
-#nav-links li a:hover {
-    color: #1e5631;
-}
-
-#nav-toggle {
-    display: none;
-    font-size: 1.8rem;
-    color: #2e8b57;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-}
-
-#nav-toggle:hover {
-    transform: rotate(90deg);
-}
-
-@media (max-width: 768px) {
-    #nav-links {
-        position: fixed;
-        top: 70px;
-        left: 0;
-        right: 0;
-        background: #fff;
-        flex-direction: column;
-        padding: 20px;
-        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
-        max-height: 0;
-        overflow: hidden;
-        opacity: 0;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081321">
+  <title>Enyonu Cyrus | Network Technician & Computer Science Graduate</title>
+  <meta name="description" content="Enyonu Cyrus — Computer Science graduate and Network Technician with experience in network administration, wireless technologies, IT support and web development.">
+  <link rel="icon" href="./assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --bg: #081321;
+      --bg-soft: #0d1c2d;
+      --panel: #102238;
+      --panel-2: #132a42;
+      --text: #edf4fb;
+      --muted: #a5b5c7;
+      --accent: #39c6c8;
+      --accent-2: #6ea8ff;
+      --line: rgba(176, 201, 225, .15);
+      --shadow: 0 22px 60px rgba(0, 0, 0, .24);
+      --radius: 22px;
+      --max: 1160px;
     }
-    
-    #nav-links.active {
-        max-height: 500px;
-        opacity: 1;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
     }
-    
-    #nav-links li {
-        margin: 15px 0;
-        margin-left: 0;
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(57,198,200,.10), transparent 28rem),
+        radial-gradient(circle at 88% 38%, rgba(110,168,255,.09), transparent 30rem);
     }
-    
-    #nav-links li a::after {
-        bottom: -5px;
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button, input, textarea { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .section { padding: 100px 0; }
+    .section-alt { background: rgba(13, 28, 45, .72); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-heading { max-width: 680px; margin: 0 auto 54px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--accent); font-size: .78rem; font-weight: 700;
+      letter-spacing: .16em; text-transform: uppercase; margin-bottom: 13px;
     }
-    
-    #nav-toggle {
-        display: block;
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
+    .section-title {
+      font-family: Manrope, sans-serif; font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.2; letter-spacing: -.04em; font-weight: 800;
     }
-}
-        
-        /* Hero Section */
-        .hero {
-            padding: 100px 0;
-            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
-        }
-        
-        .hero-content {
-            max-width: 600px;
-        }
-        
-        .title {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            color: #2e8b57;
-        }
-        
-        .subtitle {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            color: #555;
-        }
+    .section-intro { color: var(--muted); margin-top: 14px; }
+    .accent { color: var(--accent); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 49px; padding: 12px 21px; border-radius: 12px;
+      font-weight: 700; font-size: .93rem; border: 1px solid transparent;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #54a9ee); color: #071523; box-shadow: 0 10px 28px rgba(57,198,200,.18); }
+    .btn-outline { border-color: rgba(176,201,225,.3); color: var(--text); background: rgba(255,255,255,.025); }
+    .btn-outline:hover { border-color: var(--accent); background: rgba(57,198,200,.08); }
 
-        /* Your Image Section */
+    /* Navigation */
+    #navbar {
+      position: fixed; inset: 0 0 auto; z-index: 1000;
+      background: rgba(8,19,33,.84); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-container { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .logo { display: inline-flex; align-items: center; gap: 11px; font: 800 1.35rem Manrope, sans-serif; letter-spacing: -.04em; }
+    .logo-mark {
+      display: grid; place-items: center; width: 39px; height: 39px;
+      border-radius: 12px; color: #071523; background: linear-gradient(135deg, var(--accent), #6ea8ff);
+      font-size: .95rem;
+    }
+    #nav-links { list-style: none; display: flex; align-items: center; gap: 29px; }
+    #nav-links a { color: #bdcada; font-size: .9rem; font-weight: 600; transition: color .2s ease; position: relative; }
+    #nav-links a::after { content: ""; position: absolute; left: 0; bottom: -9px; width: 0; height: 2px; background: var(--accent); transition: width .2s ease; }
+    #nav-links a:hover, #nav-links a:focus { color: var(--accent); }
+    #nav-links a:hover::after { width: 100%; }
+    #nav-toggle { display: none; color: var(--text); font-size: 1.35rem; cursor: pointer; padding: 8px; }
 
-/* ===== EDUCATION SECTION ===== */
-.education-section {
-  padding: 80px 0;
-  background-color: #f8f9fa;
-}
+    /* Hero */
+    .hero { min-height: 760px; display: flex; align-items: center; padding: 150px 0 95px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 70px; }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 10px; padding: 8px 13px;
+      border: 1px solid rgba(57,198,200,.24); border-radius: 999px;
+      background: rgba(57,198,200,.07); color: #a5eeee; font-size: .82rem; font-weight: 600; margin-bottom: 24px;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #4bd6a3; box-shadow: 0 0 0 5px rgba(75,214,163,.12); }
+    .hero h1 { font: 800 clamp(2.8rem, 6vw, 5rem)/1.08 Manrope, sans-serif; letter-spacing: -.065em; max-width: 720px; }
+    .hero h1 span { color: var(--accent); }
+    .hero .subtitle { color: #c3d1df; font: 600 clamp(1.2rem, 2.5vw, 1.65rem) Manrope, sans-serif; margin: 18px 0 15px; }
+    .hero .description { color: var(--muted); max-width: 590px; font-size: 1.02rem; }
+    .cert-line { display: flex; align-items: center; gap: 13px; margin-top: 25px; color: #c7d6e5; font-weight: 600; font-size: .92rem; }
+    .cert-badge { width: 49px; height: 49px; object-fit: contain; padding: 5px; background: #fff; border-radius: 12px; }
+    .cta-buttons { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 31px; }
+    .hero-social { display: flex; gap: 17px; margin-top: 30px; }
+    .hero-social a { color: #9db0c4; font-size: 1.1rem; transition: color .2s, transform .2s; }
+    .hero-social a:hover { color: var(--accent); transform: translateY(-3px); }
+    .hero-visual { position: relative; width: min(100%, 420px); justify-self: center; }
+    .hero-visual::before {
+      content: ""; position: absolute; inset: 22px -20px -20px 22px;
+      border: 1px solid rgba(57,198,200,.42); border-radius: 30px; transform: rotate(5deg);
+    }
+    .hero-image {
+      position: relative; padding: 12px; border-radius: 28px;
+      background: linear-gradient(145deg, rgba(57,198,200,.55), rgba(110,168,255,.13));
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .hero-image img { width: 100%; height: 490px; object-fit: cover; object-position: center top; border-radius: 19px; background: var(--panel); }
+    .image-caption {
+      position: absolute; left: 27px; right: 27px; bottom: 27px;
+      padding: 15px 17px; border: 1px solid rgba(255,255,255,.16);
+      background: rgba(8,19,33,.82); backdrop-filter: blur(12px); border-radius: 15px;
+    }
+    .image-caption strong { display: block; font: 700 1rem Manrope, sans-serif; }
+    .image-caption span { color: #b7c8d8; font-size: .82rem; }
 
-.section-title {
-  text-align: center;
-  margin-bottom: 50px;
-  color: #2e8b57;
-  position: relative;
-}
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 55px; align-items: start; }
+    .about-text p { color: #b8c7d7; margin-bottom: 18px; }
+    .about-text ul { list-style: none; margin-top: 12px; display: grid; gap: 10px; }
+    .about-text li { color: #d2deea; display: flex; align-items: flex-start; gap: 11px; }
+    .about-text li::before { content: "\f00c"; font: 900 .85rem "Font Awesome 6 Free"; color: var(--accent); margin-top: 5px; }
+    .facts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .fact-item { padding: 25px 20px; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(145deg, rgba(19,42,66,.9), rgba(16,34,56,.8)); }
+    .fact-item:last-child { grid-column: 1 / -1; }
+    .fact-number { display: block; color: var(--accent); font: 800 2rem Manrope, sans-serif; letter-spacing: -.05em; }
+    .fact-label { color: var(--muted); font-size: .85rem; }
 
-.section-title::after {
-  content: '';
-  display: block;
-  width: 80px;
-  height: 4px;
-  background: #2e8b57;
-  margin: 15px auto;
-}
+    /* Skills */
+    .skills-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .skill-category {
+      padding: 27px; background: linear-gradient(145deg, rgba(19,42,66,.88), rgba(13,28,45,.95));
+      border: 1px solid var(--line); border-radius: var(--radius); transition: transform .25s, border-color .25s;
+    }
+    .skill-category:hover { transform: translateY(-6px); border-color: rgba(57,198,200,.45); }
+    .skill-category h3 { display: flex; align-items: center; gap: 12px; font: 700 1.13rem Manrope, sans-serif; margin-bottom: 24px; }
+    .skill-category h3 i { display: grid; place-items: center; width: 39px; height: 39px; color: var(--accent); background: rgba(57,198,200,.1); border-radius: 11px; }
+    .skill-items { display: grid; gap: 20px; }
+    .skill-name { display: block; color: #dce7f1; font-size: .91rem; font-weight: 600; margin-bottom: 9px; }
+    .skill-bar { height: 7px; background: rgba(180,201,220,.13); border-radius: 99px; overflow: hidden; }
+    .skill-level { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
 
-/* CARD CONTAINER - FORCED SINGLE ROW */
-.education-container {
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  flex-wrap: nowrap; /* Critical - prevents line breaks */
-  overflow: visible;
-}
+    /* Timeline */
+    .timeline { max-width: 900px; margin: 0 auto; position: relative; }
+    .timeline::before { content: ""; position: absolute; left: 115px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(var(--accent), rgba(110,168,255,.12)); }
+    .timeline-item { display: grid; grid-template-columns: 90px 1fr; gap: 55px; position: relative; margin-bottom: 27px; }
+    .timeline-item::before { content: ""; position: absolute; left: 109px; top: 28px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); box-shadow: 0 0 0 4px rgba(57,198,200,.15); }
+    .timeline-date { color: var(--accent); font-weight: 700; font-size: .88rem; padding-top: 22px; text-align: right; }
+    .timeline-content { padding: 25px 28px; border: 1px solid var(--line); border-radius: 18px; background: rgba(16,34,56,.82); }
+    .timeline-content h3 { font: 700 1.15rem Manrope, sans-serif; margin-bottom: 9px; }
+    .timeline-content p { color: var(--muted); margin-bottom: 13px; }
+    .timeline-details { list-style: none; display: grid; gap: 8px; }
+    .timeline-details li { color: #c5d2df; font-size: .92rem; padding-left: 20px; position: relative; }
+    .timeline-details li::before { content: ""; position: absolute; left: 0; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
-/* CARD STYLES */
-.education-card {
-  flex: 0 0 45%; /* Fixed width, no growing/shrinking */
-  min-width: 400px;
-  border: none;
-  border-radius: 10px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-  transition: all 0.3s ease;
-  border-left: 5px solid #2e8b57;
-  background: white;
-  height: 100%;
-}
+    /* Education */
+    .education-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .education-card { height: 100%; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: linear-gradient(145deg, rgba(19,42,66,.92), rgba(13,28,45,.95)); box-shadow: var(--shadow); }
+    .card-header { padding: 21px 25px; border-bottom: 1px solid var(--line); color: var(--text); font: 700 1.15rem Manrope, sans-serif; background: rgba(57,198,200,.07); }
+    .card-body { padding: 25px; }
+    .degree, .cert-name { color: var(--accent); font: 700 1rem Manrope, sans-serif; margin-bottom: 7px; }
+    .duration, .cert-details { color: var(--muted); font-size: .88rem; margin-bottom: 17px; }
+    .education-details { list-style: none; display: grid; gap: 11px; }
+    .education-details li { color: #c8d5e2; padding-left: 20px; position: relative; font-size: .92rem; }
+    .education-details li::before { content: "\f105"; font: 900 .9rem "Font Awesome 6 Free"; color: var(--accent); position: absolute; left: 2px; }
+    .certification-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .certification-item:first-child { padding-top: 0; }
+    .certification-item:last-child { border-bottom: 0; padding-bottom: 0; }
 
-.education-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-}
+    /* Contact */
+    .contact-container { display: grid; grid-template-columns: .85fr 1.15fr; gap: 25px; }
+    .contact-info, .contact-form { padding: 31px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(19,42,66,.9), rgba(13,28,45,.95)); }
+    .contact-info h3 { font: 700 1.25rem Manrope, sans-serif; margin-bottom: 23px; }
+    .info-item { display: flex; align-items: flex-start; gap: 13px; color: #c6d4e1; margin: 17px 0; overflow-wrap: anywhere; }
+    .info-item i { color: var(--accent); width: 19px; margin-top: 5px; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
+    .social-link { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: #c9d8e6; border: 1px solid var(--line); background: rgba(255,255,255,.035); transition: .2s ease; }
+    .social-link:hover { color: #071523; background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+    .contact-form { display: grid; gap: 15px; }
+    .form-group input, .form-group textarea {
+      width: 100%; border: 1px solid rgba(176,201,225,.17); border-radius: 11px;
+      background: rgba(5,15,27,.52); color: var(--text); padding: 14px 16px; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: #8295a9; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(57,198,200,.1); }
+    .form-group textarea { min-height: 145px; resize: vertical; }
+    .contact-form .btn { justify-self: start; }
 
-.card-header {
-  padding: 20px;
-  border-bottom: 1px solid rgba(0,0,0,0.1);
-  font-weight: 700;
-  color: #2e8b57;
-  font-size: 1.5rem;
-}
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 27px 0; text-align: center; color: #91a4b8; font-size: .87rem; background: rgba(5,13,23,.55); }
+    footer p + p { margin-top: 4px; color: #71869b; }
 
-.card-body {
-  padding: 20px;
-}
+    /* Entrance effects */
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-content { animation: rise .7s ease both; }
+      .hero-visual { animation: rise .85s .12s ease both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    }
 
-.degree {
-  color: #2e8b57;
-  font-weight: 600;
-  margin-bottom: 5px;
-}
-
-.duration {
-  color: #6c757d;
-  font-style: italic;
-  margin-bottom: 15px;
-}
-
-.education-details {
-  list-style-type: none;
-  padding-left: 0;
-}
-
-.education-details li {
-  padding: 5px 0;
-  position: relative;
-  padding-left: 25px;
-}
-
-.education-details li::before {
-  content: "▹";
-  position: absolute;
-  left: 0;
-  color: #2e8b57;
-}
-
-.certification-item {
-  padding: 15px 0;
-  border-bottom: 1px dashed #dee2e6;
-}
-
-.certification-item:last-child {
-  border-bottom: none;
-}
-
-.cert-name {
-  font-weight: 600;
-  color: #2e8b57;
-  margin-bottom: 5px;
-}
-
-.cert-details {
-  color: #6c757d;
-  font-size: 0.9rem;
-}
-
-/* ===== RESPONSIVE ADJUSTMENTS ===== */
-@media (max-width: 992px) {
-  .education-card {
-    flex: 0 0 44%;
-    min-width: 350px;
-  }
-}
-
-@media (max-width: 768px) {
-  .education-container {
-    flex-wrap: wrap; /* Allow stacking on small screens */
-    justify-content: center;
-  }
-  .education-card {
-    flex: 0 0 100%;
-    max-width: 500px;
-    min-width: unset;
-  }
-}
-    </style>
+    @media (max-width: 900px) {
+      .hero-grid { gap: 40px; grid-template-columns: 1fr .8fr; }
+      .hero-image img { height: 410px; }
+      .skills-container { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 30px; }
+      #nav-links { gap: 18px; }
+      #nav-links a { font-size: .84rem; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 34px, var(--max)); }
+      .section { padding: 76px 0; }
+      .nav-container { min-height: 70px; }
+      #nav-toggle { display: block; }
+      #nav-links {
+        position: absolute; top: 70px; left: 0; right: 0; display: flex; flex-direction: column;
+        align-items: stretch; gap: 0; padding: 0 22px; background: rgba(8,19,33,.98);
+        border-bottom: 1px solid var(--line); max-height: 0; overflow: hidden; opacity: 0;
+        transition: max-height .3s ease, opacity .25s ease, padding .25s ease;
+      }
+      #nav-links.active { max-height: 420px; opacity: 1; padding: 12px 22px 20px; }
+      #nav-links li { padding: 10px 0; }
+      #nav-links a { display: inline-block; font-size: .95rem; }
+      .hero { min-height: auto; padding: 125px 0 75px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-content { text-align: center; }
+      .hero-kicker { margin-inline: auto; }
+      .hero .description { margin-inline: auto; }
+      .cert-line, .cta-buttons, .hero-social { justify-content: center; }
+      .hero-visual { width: min(82%, 360px); }
+      .hero-image img { height: 390px; }
+      .about-grid, .contact-container { grid-template-columns: 1fr; }
+      .skills-container, .education-container { grid-template-columns: 1fr; }
+      .timeline::before { left: 7px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; padding-left: 30px; margin-bottom: 22px; }
+      .timeline-item::before { left: 1px; top: 7px; }
+      .timeline-date { text-align: left; padding: 0; }
+      .timeline-content { padding: 22px; }
+      .section-heading { margin-bottom: 38px; }
+    }
+    @media (max-width: 420px) {
+      .hero h1 { font-size: 2.55rem; }
+      .hero-image img { height: 340px; }
+      .facts-grid { grid-template-columns: 1fr 1fr; }
+      .fact-item { padding: 20px 15px; }
+      .contact-info, .contact-form { padding: 23px; }
+      .cta-buttons .btn { width: 100%; }
+    }
+  </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="container nav-container">
-            <a href="#" class="logo"><i class="fas fa-code"></i>EC</a>
-            <i id="nav-toggle" class="fas fa-bars"></i>
-            <ul id="nav-links">
-                <li><a href="#">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+  <nav id="navbar" aria-label="Main navigation">
+    <div class="container nav-container">
+      <a href="#home" class="logo" aria-label="Enyonu Cyrus home"><span class="logo-mark"><i class="fas fa-code"></i></span><span>Enyonu<span class="accent">.</span></span></a>
+      <button id="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><i class="fas fa-bars"></i></button>
+      <ul id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
 
-    <!-- Hero Section with Your Image -->
+  <main>
     <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1 class="title">Hi, I'm <span>Enyonu Cyrus</span></h1>
-                <h2 class="subtitle">Computer Science Graduate</h2>
-                <p class="description">
-                    <img src="./images/huawei.png" alt="Huawei Certified" class="cert-badge"><br>
-                    Huawei DATACOAM Certified | Network Enthusiast
-                </p>
-                <div class="cta-buttons">
-                    <a href="#experience" class="btn primary">My Journey</a>
-                    <a href="#contact" class="btn secondary">Hire Me</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="./images/Cy.jpg" alt="Enyonu Cyrus">
-            </div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-kicker"><span class="status-dot"></span> Network Technician · Computer Science Graduate</div>
+          <h1>Hi, I'm <span>Enyonu Cyrus</span></h1>
+          <h2 class="subtitle">Building reliable networks. Supporting better technology.</h2>
+          <p class="description">
+            <span class="accent">Huawei DATACOAM Certified</span> | Network Enthusiast
+          </p>
+          <div class="cert-line">
+            <img src="./images/huawei.png" alt="Huawei Certified" class="cert-badge">
+            <span>Huawei HCIA-Datacom Certified</span>
+          </div>
+          <div class="cta-buttons">
+            <a href="#experience" class="btn btn-primary">Explore My Journey <i class="fas fa-arrow-right"></i></a>
+            <a href="#contact" class="btn btn-outline">Get In Touch</a>
+          </div>
+          <div class="hero-social" aria-label="Social links">
+            <a href="https://github.com/syloze/" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://wa.me/256792130650" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.tiktok.com/@Cyrus_Techworks" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
+          </div>
         </div>
+        <div class="hero-visual">
+          <div class="hero-image">
+            <img src="./images/Cy.jpg" alt="Enyonu Cyrus">
+            <div class="image-caption"><strong>Enyonu Cyrus</strong><span>Network Technician · IT Professional</span></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="section">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>I'm a passionate Computer Science Graduate from Gulu University (2023/2024 intake), currently working as a Network Technician with GlobalPath Telecom. As a Huawei DATACOAM certified professional and active participant in the Huawei ICT Competition 2024, I'm developing strong practical skills in network design and web development.</p>
-                    
-                    <p>My academic journey has equipped me with hands-on experience in:</p>
-                    <ul>
-                        <li>Huawei and Cisco network configurations</li>
-                        <li>Web application development</li>
-                        <li>Database design and management</li>
-                        <li>Active Directory and Windows Server Administration</li>
-                    </ul>
-                </div>
-                <div class="about-facts">
-                    <div class="fact-item">
-                        <span class="fact-number">2+</span>
-                        <span class="fact-label">Years of Working Experience</span>
-                    </div>
-                    <div class="fact-item">
-                        <span class="fact-number">1</span>
-                        <span class="fact-label">Certification</span>
-                    </div>
-                    <div class="fact-item">
-                        <span class="fact-number">100%</span>
-                        <span class="fact-label">Dedication</span>
-                    </div>
-                </div>
-            </div>
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">A little about me</span><h2 class="section-title">About Me</h2></div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>I'm a passionate Computer Science Graduate from Gulu University (2023/2024 intake), currently working as a Network Technician with GlobalPath Telecom. As a Huawei DATACOAM certified professional and active participant in the Huawei ICT Competition 2024, I'm developing strong practical skills in network design and web development.</p>
+            <p>My academic journey has equipped me with hands-on experience in:</p>
+            <ul>
+              <li>Huawei and Cisco network configurations</li>
+              <li>Web application development</li>
+              <li>Database design and management</li>
+              <li>Active Directory and Windows Server Administration</li>
+            </ul>
+          </div>
+          <div class="facts-grid">
+            <div class="fact-item"><span class="fact-number">2+</span><span class="fact-label">Years of Working Experience</span></div>
+            <div class="fact-item"><span class="fact-number">1</span><span class="fact-label">Certification</span></div>
+            <div class="fact-item"><span class="fact-number">100%</span><span class="fact-label">Dedication</span></div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Skills Section -->
     <section id="skills" class="section">
-        <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="skills-container">
-                <!-- Networking Skills -->
-                <div class="skill-category">
-                    <h3><i class="fas fa-network-wired"></i> Networking</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">Huawei DATACOAM</span>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 85%"></div>
-                            </div>
-                         <div class="skill-item">
-                            <span class="skill-name">CISCO CCNA</span>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 85%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Cisco Packet Tracer</span>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 80%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Network Security</span>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 75%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Web Development Skills -->
-                <div class="skill-category">
-                    <h3><i class="fas fa-code"></i> Web Development</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">HTML/CSS</span>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 90%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">JavaScript</span>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 70%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">PHP</span>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 65%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Other Skills -->
-                <div class="skill-category">
-                    <h3><i class="fas fa-cogs"></i> Other</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">Python</span>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 80%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">MySQL</span>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 75%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">What I work with</span><h2 class="section-title">Technical Skills</h2><p class="section-intro">A blend of networking, development and technical problem-solving skills.</p></div>
+        <div class="skills-container">
+          <div class="skill-category">
+            <h3><i class="fas fa-network-wired"></i> Networking</h3>
+            <div class="skill-items">
+              <div class="skill-item"><span class="skill-name">Huawei DATACOAM</span><div class="skill-bar"><div class="skill-level" style="width:85%"></div></div></div>
+              <div class="skill-item"><span class="skill-name">CISCO CCNA</span><div class="skill-bar"><div class="skill-level" style="width:85%"></div></div></div>
+              <div class="skill-item"><span class="skill-name">Cisco Packet Tracer</span><div class="skill-bar"><div class="skill-level" style="width:80%"></div></div></div>
+              <div class="skill-item"><span class="skill-name">Network Security</span><div class="skill-bar"><div class="skill-level" style="width:75%"></div></div></div>
             </div>
+          </div>
+          <div class="skill-category">
+            <h3><i class="fas fa-code"></i> Web Development</h3>
+            <div class="skill-items">
+              <div class="skill-item"><span class="skill-name">HTML/CSS</span><div class="skill-bar"><div class="skill-level" style="width:90%"></div></div></div>
+              <div class="skill-item"><span class="skill-name">JavaScript</span><div class="skill-bar"><div class="skill-level" style="width:70%"></div></div></div>
+              <div class="skill-item"><span class="skill-name">PHP</span><div class="skill-bar"><div class="skill-level" style="width:65%"></div></div></div>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3><i class="fas fa-cogs"></i> Other</h3>
+            <div class="skill-items">
+              <div class="skill-item"><span class="skill-name">Python</span><div class="skill-bar"><div class="skill-level" style="width:80%"></div></div></div>
+              <div class="skill-item"><span class="skill-name">MySQL</span><div class="skill-bar"><div class="skill-level" style="width:75%"></div></div></div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="section">
-        <div class="container">
-            <h2 class="section-title">My Journey</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-date">2025-Present</div>
-
-                    <div class="timeline-content">
-                        <h3>Network Technician – Globalpath Network</h3>
-                        <p>
-                            Currently working as a Network Technician at Globalpath Network,
-                            Jinja Branch, responsible for network operations, installations,
-                            troubleshooting and technical support.
-                        </p>
-                        <ul class="timeline-details">
-                            <li>Managing and maintaining network operations at the Jinja Branch.</li>
-                            <li>Configuring and troubleshooting Cisco routers and switches, including VLANs and network connectivity.</li>
-                            <li>Installing, configuring and maintaining wireless network equipment, including Mimosa and Ubiquiti devices.</li>
-                            <li>Performing client installations, point-to-point and point-to-multipoint wireless link deployments.</li>
-                            <li>Monitoring network performance and troubleshooting connectivity issues to ensure reliable internet services.</li>
-                            <li>Providing technical support and IT assistance to clients.</li>
-                            <li>Maintaining and troubleshooting IP cameras and other network-connected devices.</li>
-                        </ul>
-                    </div>
-                    
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-date">2024/2025</div>
-                    <div class="timeline-content">
-                        <h3>Huawei ICT Competition</h3>
-                        <p>National and Regional Level Participant - Network Track</p>
-                        <ul class="timeline-details">
-                            <li>Competed in national and Regional Huawei ICT Competition</li>
-                            <li>Designed network solutions using Huawei equipment</li>
-                            <li>Enhanced practical networking skills</li>
-                        </ul>
-                    </div>
-                </div>
-
-<div class="timeline-item">
-    <div class="timeline-date">2024</div>
-                    <div class="timeline-content">
-                        <h3>Huawei HCIA-Datacom Certification & ICT Competition Training</h3>
-                        <p>
-                            Earned the Huawei Certified ICT Associate (HCIA-Datacom)
-                            certification and participated in advanced technical training
-                            through the Huawei ICT Competition, covering multiple Huawei
-                            networking and security technology domains.
-                        </p>
-                        <ul class="timeline-details">
-                            <li>Achieved Huawei HCIA-Datacom certification.</li>
-                            <li>Undertook training covering HCIA, HCIP and HCIE-level Datacom concepts.</li>
-                            <li>Gained exposure to Huawei Security technologies and network security principles.</li>
-                            <li>Studied Huawei WLAN technologies, wireless network design and configuration.</li>
-                            <li>Participated in hands-on networking exercises and practical technical challenges.</li>
-                            <li>Represented Uganda in the Huawei ICT Competition regional stage in the Network Track.</li>
-                        </ul>
-                    </div>
-                </div>
-
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Experience & milestones</span><h2 class="section-title">My Journey</h2></div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">2025-Present</div>
+            <div class="timeline-content">
+              <h3>Network Technician – Globalpath Network</h3>
+              <p>Currently working as a Network Technician at Globalpath Network, Jinja Branch, responsible for network operations, installations, troubleshooting and technical support.</p>
+              <ul class="timeline-details">
+                <li>Managing and maintaining network operations at the Jinja Branch.</li>
+                <li>Configuring and troubleshooting Cisco routers and switches, including VLANs and network connectivity.</li>
+                <li>Installing, configuring and maintaining wireless network equipment, including Mimosa and Ubiquiti devices.</li>
+                <li>Performing client installations, point-to-point and point-to-multipoint wireless link deployments.</li>
+                <li>Monitoring network performance and troubleshooting connectivity issues to ensure reliable internet services.</li>
+                <li>Providing technical support and IT assistance to clients.</li>
+                <li>Maintaining and troubleshooting IP cameras and other network-connected devices.</li>
+              </ul>
             </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2024/2025</div>
+            <div class="timeline-content">
+              <h3>Huawei ICT Competition</h3>
+              <p>National and Regional Level Participant - Network Track</p>
+              <ul class="timeline-details">
+                <li>Competed in national and Regional Huawei ICT Competition</li>
+                <li>Designed network solutions using Huawei equipment</li>
+                <li>Enhanced practical networking skills</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2024</div>
+            <div class="timeline-content">
+              <h3>Huawei HCIA-Datacom Certification & ICT Competition Training</h3>
+              <p>Earned the Huawei Certified ICT Associate (HCIA-Datacom) certification and participated in advanced technical training through the Huawei ICT Competition, covering multiple Huawei networking and security technology domains.</p>
+              <ul class="timeline-details">
+                <li>Achieved Huawei HCIA-Datacom certification.</li>
+                <li>Undertook training covering HCIA, HCIP and HCIE-level Datacom concepts.</li>
+                <li>Gained exposure to Huawei Security technologies and network security principles.</li>
+                <li>Studied Huawei WLAN technologies, wireless network design and configuration.</li>
+                <li>Participated in hands-on networking exercises and practical technical challenges.</li>
+                <li>Represented Uganda in the Huawei ICT Competition regional stage in the Network Track.</li>
+              </ul>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Education Section -->
-    <section id="education" class="education-section">
-        <div class="container">
-            <h2 class="section-title">Education & Certifications</h2>
-            <div class="row g-4">
-                <!-- University Card -->
-                <div class="col-md-6">
-                    <div class="card education-card h-100">
-                        <div class="card-header">Gulu University</div>
-                        <div class="card-body">
-                            <h5 class="degree">Bachelor of Science in Computer Science</h5>
-                            <p class="duration">2023 - 2026 (Graduated with Second Class Upper Grade)</p>
-                            <ul class="education-details">
-                                <li>Current CGPA: 3.84/5.0</li>
-                                <li>Key Courses: Computer Networks, Web Technologies, Database Systems, Data Structures & Algorithms, Machine Learning And so on</li>
-                                <li>Class Representative 2024</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Certifications Card -->
-                <div class="col-md-6">
-                    <div class="card education-card h-100">
-                        <div class="card-header">Professional Certifications</div>
-                        <div class="card-body">
-                            <div class="certification-item">
-                                <h5 class="cert-name">Huawei DATACOAM</h5>
-                                <p class="cert-details">2024 | Network Maintenance Specialist</p>
-                            </div>
-                            <div class="certification-item">
-                                <h5 class="cert-name">Cisco Networking Basics</h5>
-                                <p class="cert-details">2024 | Cisco Networking Academy</p>
-                            </div>
-                            <div class="certification-item">
-                                <h5 class="cert-name">ICT Competition Participant</h5>
-                                <p class="cert-details">2024 | Huawei ICT Competition</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Academic background</span><h2 class="section-title">Education & Certifications</h2></div>
+        <div class="education-container">
+          <div class="education-card">
+            <div class="card-header"><i class="fas fa-graduation-cap accent"></i> &nbsp; Gulu University</div>
+            <div class="card-body">
+              <h5 class="degree">Bachelor of Science in Computer Science</h5>
+              <p class="duration">2023 - 2026 (Graduated with Second Class Upper Grade)</p>
+              <ul class="education-details">
+                <li>Current CGPA: 3.84/5.0</li>
+                <li>Key Courses: Computer Networks, Web Technologies, Database Systems, Data Structures & Algorithms, Machine Learning And so on</li>
+                <li>Class Representative 2024</li>
+              </ul>
             </div>
+          </div>
+          <div class="education-card">
+            <div class="card-header"><i class="fas fa-award accent"></i> &nbsp; Professional Certifications</div>
+            <div class="card-body">
+              <div class="certification-item"><h5 class="cert-name">Huawei DATACOAM</h5><p class="cert-details">2024 | Network Maintenance Specialist</p></div>
+              <div class="certification-item"><h5 class="cert-name">Cisco Networking Basics</h5><p class="cert-details">2024 | Cisco Networking Academy</p></div>
+              <div class="certification-item"><h5 class="cert-name">ICT Competition Participant</h5><p class="cert-details">2024 | Huawei ICT Competition</p></div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-container">
-                <div class="contact-info">
-                    <h3>Contact Information</h3>
-                    <div class="info-item">
-                        <i class="fas fa-envelope"></i>
-                        <span>enyonucyrus3@gmail.com</span>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-phone"></i>
-                        <span>+256 792130650/0707778563</span>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Kaberamaido, Uganda</span>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://github.com/syloze/" class="social-link"><i class="fab fa-github"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-                        <a href="https://wa.me/256792130650" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
-                        <a href="https://www.tiktok.com/@Cyrus_Techworks" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
-
-                    </div>
-                </div>
-                <form action="https://formspree.io/f/mldnlraw" method="POST" class="contact-form">
-                    <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_next" value="https://yourportfolio.netlify.app/thank-you.html">
-                    <input type="hidden" name="_template" value="table">
-                    
-                    <div class="form-group">
-                        <input type="text" name="name" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" name="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="text" name="_subject" placeholder="Subject">
-                    </div>
-                    <div class="form-group">
-                        <textarea name="message" placeholder="Your Message" required></textarea>
-                    </div>
-                    <button type="submit" class="btn primary">Send Message</button>
-                </form>
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Let's connect</span><h2 class="section-title">Get In Touch</h2><p class="section-intro">Have an opportunity or a question? Feel free to reach out.</p></div>
+        <div class="contact-container">
+          <div class="contact-info">
+            <h3>Contact Information</h3>
+            <div class="info-item"><i class="fas fa-envelope"></i><span>enyonucyrus3@gmail.com</span></div>
+            <div class="info-item"><i class="fas fa-phone"></i><span>+256 792130650/0707778563</span></div>
+            <div class="info-item"><i class="fas fa-map-marker-alt"></i><span>Kaberamaido, Uganda</span></div>
+            <div class="social-links">
+              <a href="https://github.com/syloze/" class="social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+              <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+              <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="https://wa.me/256792130650" class="social-link" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+              <a href="https://www.tiktok.com/@Cyrus_Techworks" class="social-link" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
             </div>
+          </div>
+          <form action="https://formspree.io/f/mldnlraw" method="POST" class="contact-form">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <div class="form-group"><input type="text" name="name" placeholder="Your Name" aria-label="Your Name" required></div>
+            <div class="form-group"><input type="email" name="email" placeholder="Your Email" aria-label="Your Email" required></div>
+            <div class="form-group"><input type="text" name="_subject" placeholder="Subject" aria-label="Subject"></div>
+            <div class="form-group"><textarea name="message" placeholder="Your Message" aria-label="Your Message" required></textarea></div>
+            <button type="submit" class="btn btn-primary">Send Message <i class="fas fa-paper-plane"></i></button>
+          </form>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; <span id="year"></span> Enyonu Cyrus. All rights reserved.</p>
-            <p>Computer Science Graduate at Gulu University</p>
-        </div>
-    </footer>
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Enyonu Cyrus. All rights reserved.</p>
+      <p>Computer Science Graduate at Gulu University</p>
+    </div>
+  </footer>
 
-    <script>
-    // Mobile Navigation Toggle
-    document.getElementById('nav-toggle').addEventListener('click', function() {
-        const navLinks = document.getElementById('nav-links');
-        navLinks.classList.toggle('active');
-        this.classList.toggle('fa-bars');
-        this.classList.toggle('fa-times');
+  <script>
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('active');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      navToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      navToggle.innerHTML = isOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
     });
-    
-    // Close mobile menu when clicking any link
+
     document.querySelectorAll('#nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            const navLinks = document.getElementById('nav-links');
-            if (navLinks.classList.contains('active')) {
-                navLinks.classList.remove('active');
-                document.getElementById('nav-toggle').classList.remove('fa-times');
-                document.getElementById('nav-toggle').classList.add('fa-bars');
-            }
-        });
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Open navigation');
+        navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+      });
     });
-    
-    // Enhanced smooth scrolling for all anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            const targetId = this.getAttribute('href');
-            
-            // Handle Home link (scroll to top)
-            if (targetId === '#') {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-                return;
-            }
-            
-            // Handle other section links
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                const navbarHeight = document.getElementById('navbar').offsetHeight;
-                const targetPosition = targetElement.offsetTop - navbarHeight;
-                
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-    
-    // Set current year in footer
+
     document.getElementById('year').textContent = new Date().getFullYear();
-    
-    // Form submission handler (unchanged)
-    document.querySelector('.contact-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const form = this;
-        
-        fetch(form.action, {
-            method: 'POST',
-            body: new FormData(form),
-            headers: {
-                'Accept': 'application/json'
-            }
-        })
-        .then(response => {
-            if (response.ok) {
-                alert('Message sent successfully! I will respond soon.');
-                form.reset();
-            } else {
-                throw new Error('Network response was not ok');
-            }
-        })
-        .catch(error => {
-            alert('There was a problem sending your message. Please email me directly at enyonucyrus3@gmail.com');
-            console.error('Error:', error);
-        });
-    });
-</script>
+  </script>
 </body>
 </html>
